@@ -30,14 +30,7 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        /*
-         1-10: red
-         11-20: green
-         21-30: blue
-         31-40: yellow
-         41-45: purple
-         Bonus: orange
-         */
+        
         
         let rand1 = Int.random(in: 1...45)
         
@@ -237,39 +230,26 @@ class ViewController: UIViewController {
         super.viewDidAppear(animated)
         
         
+        let nums = Int.uniqueRandomNumber(in: 1...45, count: labels.count)
         
-        var nums = [Int]()
-        while nums.count < labels.count {
-            let rndNum = Int.random(in: 1...45)
-            if !nums.contains(rndNum) {
-                nums.append(rndNum)
-            }
-        }
-        nums.sort()
-        
-        //let sortedNums = nums.sorted()
-        
-        //nums.sorted(by: >) // decending order
         for (index, label) in labels.enumerated(){
-            label.layer.cornerRadius = label.bounds.width / 2
-            
-            label.clipsToBounds = true
-            
-            label.text = "\(nums[index])" //String interpolation
-            
-            label.backgroundColor = getColors(from: nums[index]).backgroundColor
-            label.textColor = getColors(from: nums[index]).textColor
-            
+            if label == labels.last{
+                label.setLottoNumber(nums[index], with: .orange, textColor: .white)
+            }else{
+                label.setLottoNumber(nums[index])
+            }
             
         }
-        let colors = getColors(from: nil)
-        numLabel7.backgroundColor = colors.backgroundColor
-        numLabel7.textColor = colors.textColor
         
         
        
     }
+    
 
 
 }
+
+
+
+
 
